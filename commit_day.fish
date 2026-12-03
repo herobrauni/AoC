@@ -13,11 +13,36 @@ function changed_days
     end
 end
 
+# Pull the latest commits from origin (the README-stars workflow pushes to main).
+function sync_remote
+    set -l repo $argv[1]
+    git -C $repo rev-parse --git-dir >/dev/null 2>&1; or return 0
+    echo "Syncing $repo with origin..."
+    git -C $repo pull --rebase --autostash --quiet
+    or begin
+        echo "warning: git pull failed in $repo (continuing)" >&2
+        return 1
+    end
+end
+
+# Push, and if the remote moved on meanwhile, rebase and try again.
+function push_repo
+    set -l repo $argv[1]
+    git -C $repo push --quiet; and return 0
+    echo "push rejected for $repo, rebasing on origin and retrying..." >&2
+    git -C $repo pull --rebase --autostash; or return 1
+    git -C $repo push
+end
+
 function main
     cd (git rev-parse --show-toplevel); or begin
         echo "error: not inside a git repository" >&2
         return 1
     end
+
+    # Sync both repos first, so CI commits (README stars) don't block the push below
+    sync_remote AoC_private
+    sync_remote .
 
     set -l days (changed_days | sort -u)
     set -l default_msg (date +%Y/%d)
@@ -37,7 +62,7 @@ function main
     if test -n "$priv"
         git -C AoC_private add -A; or return 1
         git -C AoC_private commit -m "$msg"; or return 1
-        git -C AoC_private push; or return 1
+        push_repo AoC_private; or return 1
         echo "pushed AoC_private: $msg"
     else
         echo "AoC_private: nothing to commit"
@@ -54,7 +79,7 @@ function main
     if test -n "$dirty"
         git add -A -- $paths; or return 1
         git commit -m "$msg"; or return 1
-        git push; or return 1
+        push_repo .; or return 1
         echo "pushed aoc: $msg"
     else
         echo "aoc: nothing to commit"

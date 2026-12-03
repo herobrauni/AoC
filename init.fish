@@ -1,5 +1,17 @@
 #!/usr/bin/env fish
 
+# Pull the latest commits from origin (the README-stars workflow pushes to main).
+function sync_remote
+    set -l repo $argv[1]
+    git -C $repo rev-parse --git-dir >/dev/null 2>&1; or return 0
+    echo "Syncing $repo with origin..."
+    git -C $repo pull --rebase --autostash --quiet
+    or begin
+        echo "warning: git pull failed in $repo (continuing)" >&2
+        return 1
+    end
+end
+
 function main
     set -l day $argv[1]
     set -l year $argv[2]
@@ -36,6 +48,10 @@ function main
         echo "Error: ./AoC_private/session.txt not found."
         return 1
     end
+
+    # Sync with remote first so we build on top of CI commits and can push later
+    sync_remote .
+    sync_remote ./AoC_private
 
     # Create directories
     mkdir -p "./$year/$day_for_folder"
