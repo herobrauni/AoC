@@ -6,7 +6,7 @@
 <!--- advent_readme_stars table --->
 ## Results
 
-**293/600 ⭐** · **145/300 days**
+**295/600 ⭐** · **146/300 days**
 
 | Year | Stars | Days | Progress |
 | :--- | ---: | :---: | :--- |
@@ -21,8 +21,8 @@
 | [2023](https://adventofcode.com/2023) | 50/50 | 25/25 | `★★★★★★★★★★★★★★★★★★★★★★★★★` |
 | [2024](https://adventofcode.com/2024) | 42/50 | 21/25 | `★★★★★★★★★★★★★★★★★★★★·★···` |
 | [2025](https://adventofcode.com/2025) | 24/50 | 12/25 | `★★★★★★★★★★★★·············` |
-| [2026](https://adventofcode.com/2026) | 12/50 | 6/25 | `★★★★★★···················` |
-| **Total** | **293** | **145** | |
+| [2026](https://adventofcode.com/2026) | 14/50 | 7/25 | `★★★★★★★··················` |
+| **Total** | **295** | **146** | |
 
 `★` both parts · `☆` part 1 only · `·` unsolved
 
@@ -311,7 +311,7 @@
 </details>
 
 <details>
-<summary><strong>2026</strong> — 12/50 ⭐ · 6/25 days</summary>
+<summary><strong>2026</strong> — 14/50 ⭐ · 7/25 days</summary>
 
 | Day | Part 1 | Part 2 |
 | :---: | :---: | :---: |
@@ -321,7 +321,7 @@
 | [Day 4](https://adventofcode.com/2026/day/4) | ⭐ | ⭐ |
 | [Day 5](https://adventofcode.com/2026/day/5) | ⭐ | ⭐ |
 | [Day 6](https://adventofcode.com/2026/day/6) | ⭐ | ⭐ |
-| [Day 7](https://adventofcode.com/2026/day/7) |  |  |
+| [Day 7](https://adventofcode.com/2026/day/7) | ⭐ | ⭐ |
 
 </details>
 <!--- advent_readme_stars table --->
