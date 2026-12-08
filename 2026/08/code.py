@@ -67,4 +67,4 @@ for i in range(length):
 ### SOLUTION 2
 print("Part Two : " + str(solution_2))
 
-# submit(solution_2, part="b", day=8, year=2026)
+submit(solution_2, part="b", day=8, year=2026)
